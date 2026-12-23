@@ -1,0 +1,344 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>{% block title %}eDreams Support{% endblock %}</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #1a202c;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-bottom: 0;
+        }
+
+        /* =========================================
+           HEADER (eDreams Deep Navy)
+           ========================================= */
+        header {
+            background-color: #061b33;
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            height: 68px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        .logo-container a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        /* eDreams Yellow Mark + Wordmark */
+        .ed-mark {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 22px;
+        }
+        .ed-mark span {
+            display: block;
+            width: 7px;
+            border-radius: 1px;
+            background-color: #ffcc00;
+        }
+        .ed-mark span:nth-child(1) { height: 10px; }
+        .ed-mark span:nth-child(2) { height: 16px; }
+        .ed-mark span:nth-child(3) { height: 22px; }
+
+        .ed-wordmark {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            color: #ffffff;
+            line-height: 1;
+        }
+        .logo-image {
+            height: 36px;
+            width: auto;
+            object-fit: contain;
+            display: none; /* kept hidden if trkish.png is not eDreams-branded */
+        }
+
+        .desktop-nav { display: flex; }
+        .desktop-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 26px;
+            align-items: center;
+        }
+        .desktop-nav ul li a {
+            text-decoration: none;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+            transition: opacity 0.2s, color 0.2s;
+            opacity: 0.92;
+            white-space: nowrap;
+        }
+        .desktop-nav ul li a:hover {
+            opacity: 1;
+            color: #ffcc00;
+        }
+        .desktop-nav ul li a.staff-link {
+            color: #ffcc00;
+            font-weight: 700;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* White pill "What is Prime?" style */
+        .header-prime-btn {
+            background: #ffffff;
+            color: #15549a;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.1s;
+            white-space: nowrap;
+        }
+        .header-prime-btn:hover {
+            background: #eef4fb;
+        }
+
+        .language-select {
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .header-login-btn {
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .header-login-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #ffffff;
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        .site-footer {
+            background-color: #f8f9fa;
+            color: #555;
+            padding: 40px;
+            border-top: 1px solid #e2e8f0;
+            margin-top: auto;
+        }
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .footer-brand .ed-wordmark {
+            color: #061b33;
+            font-size: 20px;
+        }
+        .footer-brand-text {
+            font-size: 15px;
+            font-weight: 600;
+            color: #061b33;
+        }
+        .footer-links {
+            display: flex;
+            gap: 36px;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: #15549a;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        .footer-bottom {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        /* Mobile Nav */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            z-index: 999;
+            padding: 8px 0 calc(8px + env(safe-area-inset-bottom));
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .mobile-nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: space-around;
+        }
+        .mobile-nav ul li a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            color: #64748b;
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .mobile-nav ul li a.active { color: #15549a; }
+        .mobile-nav ul li a .icon { font-size: 19px; }
+
+        @media (max-width: 1024px) {
+            header { padding: 0 20px; }
+            .desktop-nav ul { gap: 16px; }
+            .header-prime-btn { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .desktop-nav { display: none; }
+            .mobile-nav { display: block; }
+            body { padding-bottom: 70px; }
+            header { padding: 0 16px; height: 60px; }
+            .header-right .language-select { display: none; }
+            .site-footer { padding: 24px 16px; }
+            .footer-top { flex-direction: column; text-align: center; }
+            .ed-wordmark { font-size: 20px; }
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <a href="{% url 'home' %}" aria-label="eDreams Home">
+                <span class="ed-mark" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+                <span class="ed-wordmark">eDreams</span>
+                <img src="{% static 'store/img/trkish.png' %}" alt="eDreams Logo" class="logo-image">
+            </a>
+        </div>
+
+        <nav class="desktop-nav">
+            <ul>
+                <li><a href="{% url 'home' %}">Flights</a></li>
+                <li><a href="{% url 'how_it_works' %}">How it works</a></li>
+                <li><a href="{% url 'air_passenger_rights' %}">Your rights</a></li>
+                <li><a href="{% url 'support' %}">Can we help?</a></li>
+                <li><a href="{% url 'chat_customer' %}">Messages</a></li>
+                {% if request.user.is_staff %}
+                    <li><a href="{% url 'staff_hub' %}" class="staff-link">Claim Hub</a></li>
+                    <li><a href="{% url 'staff_console' %}" class="staff-link">Console</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+
+        <div class="header-right">
+            <a href="{% url 'air_passenger_rights' %}" class="header-prime-btn">What is included?</a>
+            <div class="language-select">🇪🇺 EN(€)</div>
+            {% if request.user.is_authenticated %}
+                <a href="{% url 'claims' %}" class="header-login-btn" style="background: rgba(255,255,255,0.12);">My Claims</a>
+                <a href="{% url 'logout' %}" class="header-login-btn">Log out</a>
+            {% else %}
+                <a href="{% url 'login' %}" class="header-login-btn">Log in</a>
+            {% endif %}
+        </div>
+    </header>
+
+    {% block hero %}{% endblock %}
+    {% block content %}{% endblock %}
+
+    <nav class="mobile-nav">
+        <ul>
+            <li><a href="{% url 'home' %}"><span class="icon">🏠</span>Home</a></li>
+            <li><a href="{% url 'air_passenger_rights' %}"><span class="icon">⚖️</span>Rights</a></li>
+            <li><a href="{% url 'support' %}"><span class="icon">📞</span>Help</a></li>
+            <li><a href="{% url 'chat_customer' %}"><span class="icon">💬</span>Messages</a></li>
+        </ul>
+    </nav>
+
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <span class="ed-mark" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+                <span class="ed-wordmark">eDreams</span>
+                <span class="footer-brand-text">Flight Compensation</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Cookie Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="{% url 'support' %}">Contact Us</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 eDreams. All rights reserved.</span>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
